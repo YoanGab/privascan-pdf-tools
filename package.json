@@ -1,0 +1,28 @@
+{
+  "name": "privascan-pdf-tools",
+  "version": "1.0.0",
+  "description": "Client-side PDF engine and destructive rasterizing redaction library (AGPL-3.0-or-later) powering privascan.app/tools.",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YoanGab/privascan-pdf-tools.git"
+  },
+  "homepage": "https://privascan.app/tools/redact-pdf/",
+  "author": "89P13 (https://privascan.app/)",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "lint": "eslint lib tests scripts",
+    "generate:samples": "node scripts/generate-redaction-samples.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.0.3",
+    "eslint": "10.8.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.2.108"
+  }
+}
