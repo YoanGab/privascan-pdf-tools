@@ -7,7 +7,7 @@ import { buildRedactedPdf, rasterizeRedactedPages } from "../lib/redact-core.js"
 
 const { PDFDocument, PDFString, StandardFonts, rgb } = PDFLib;
 const standardFontDataUrl = fileURLToPath(new URL("./standard_fonts/", import.meta.resolve("pdfjs-dist/package.json")));
-// Match the PDF.js frame scheduler and PNG canvas adapter in tests/redact.test.mjs.
+// Match the PDF.js frame scheduler and canvas adapter in tests/redact.test.mjs.
 globalThis.window ??= {};
 globalThis.window.requestAnimationFrame = (callback) => setImmediate(callback);
 globalThis.window.cancelAnimationFrame = clearImmediate;
@@ -64,7 +64,8 @@ try {
   }]]]);
   const pages = rasterizeRedactedPages(source, masks, {
     createCanvas: () => createCanvas(1, 1),
-    encode: (canvas) => canvas.toBuffer("image/png"),
+    // Same encoding as tools/redact.js; this canvas takes quality from 0 to 100.
+    encode: (canvas) => canvas.toBuffer("image/jpeg", 92),
   });
   redacted = await buildRedactedPdf({ PDFLib, pages });
 } finally {
